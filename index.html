@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Israeli Aroids Community | קהילת אריואידים ישראל</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f4ef;
+      --primary: #2d5a27;
+      --secondary: #4a7c59;
+      --accent: #8fbc8f;
+      --card-bg: #ffffff;
+      --text: #1a2e1a;
+      --muted: #5a6b5a;
+      --border: #d4e4d4;
+      --sidebar-w: 250px;
+      --header-h: 64px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    body.lang-he {
+      font-family: 'Heebo', sans-serif;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header-logo .logo-icon {
+      font-size: 1.6rem;
+    }
+
+    .header-logo .logo-text {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.2;
+    }
+
+    .header-logo .logo-sub {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 400;
+      display: block;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .lang-toggle {
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      color: #fff;
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .lang-toggle:hover {
+      background: rgba(255,255,255,0.28);
+      border-color: #fff;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 420px;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(45,90,39,0.82) 0%, rgba(26,46,26,0.65) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-title {
+      color: #fff;
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.15;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.35);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,0.88);
+      font-size: 1.15rem;
+      font-weight: 300;
+      max-width: 560px;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ── MOBILE GENUS NAV ── */
+    .mobile-genus-nav {
+      display: none;
+      background: var(--primary);
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 0 0.5rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .mobile-genus-nav::-webkit-scrollbar { display: none; }
+
+    .mobile-genus-nav a {
+      display: inline-block;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      padding: 0.65rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .mobile-genus-nav a:hover,
+    .mobile-genus-nav a.active {
+      color: #fff;
+      border-bottom-color: var(--accent);
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: flex;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      padding: 2rem 0;
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      background: #fff;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    [dir="rtl"] .sidebar {
+      border-right: none;
+      border-left: 1px solid var(--border);
+    }
+
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .sidebar-heading {
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0 1.25rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.25rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: all 0.18s;
+    }
+
+    [dir="rtl"] .sidebar-link {
+      border-left: none;
+      border-right: 3px solid transparent;
+    }
+
+    .sidebar-link:hover {
+      background: var(--bg);
+      color: var(--primary);
+      border-left-color: var(--secondary);
+    }
+
+    [dir="rtl"] .sidebar-link:hover {
+      border-left-color: transparent;
+      border-right-color: var(--secondary);
+    }
+
+    .sidebar-link.active {
+      background: #edf5ed;
+      color: var(--primary);
+      border-left-color: var(--primary);
+      font-weight: 600;
+    }
+
+    [dir="rtl"] .sidebar-link.active {
+      border-left-color: transparent;
+      border-right-color: var(--primary);
+    }
+
+    .sidebar-link .genus-num {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 400;
+      min-width: 1.4rem;
+    }
+
+    .sidebar-link .genus-he {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 400;
+      display: block;
+    }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      flex: 1;
+      min-width: 0;
+      padding: 2.5rem 2.5rem 4rem;
+    }
+
+    /* ── GENUS SECTION ── */
+    .genus-section {
+      margin-bottom: 4rem;
+      scroll-margin-top: calc(var(--header-h) + 1rem);
+    }
+
+    .genus-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(45,90,39,0.07), 0 1px 4px rgba(0,0,0,0.05);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .genus-card-top {
+      display: flex;
+      gap: 0;
+    }
+
+    .genus-img-wrap {
+      width: 220px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .genus-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .genus-card:hover .genus-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .genus-header-info {
+      flex: 1;
+      padding: 1.75rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg, #f0f7f0 0%, #fff 60%);
+    }
+
+    .genus-number {
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .genus-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .genus-hebrew {
+      color: var(--secondary);
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      font-family: 'Heebo', sans-serif;
+    }
+
+    .genus-tagline {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .genus-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .genus-tag {
+      background: #edf5ed;
+      color: var(--secondary);
+      padding: 0.2rem 0.7rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    /* ── TABS ── */
+    .genus-tabs-nav {
+      display: flex;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.85rem 1rem;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background: rgba(45,90,39,0.04);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 700;
+      background: #fff;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 2rem;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ── CARE GUIDE ── */
+    .care-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .care-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .care-item-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .care-icon {
+      font-size: 1.2rem;
+    }
+
+    .care-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .care-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── PROBLEMS ── */
+    .problems-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .problem-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid #e8a87c;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    [dir="rtl"] .problem-card {
+      border-left: 1px solid var(--border);
+      border-right: 4px solid #e8a87c;
+      border-radius: 8px;
+    }
+
+    .problem-symptom {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .problem-cause {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .problem-cause strong {
+      color: #c0603a;
+    }
+
+    .problem-fix {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      line-height: 1.5;
+    }
+
+    .problem-fix::before {
+      content: "Fix: ";
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    [dir="rtl"] .problem-fix::before {
+      content: "פתרון: ";
+    }
+
+    /* ── PROPAGATION ── */
+    .prop-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .prop-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      border-top: 3px solid var(--secondary);
+    }
+
+    .prop-method-name {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .prop-season {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 0.75rem;
+    }
+
+    .prop-steps {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      padding: 2.5rem 2rem;
+    }
+
+    .footer-title {
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-sub {
+      font-size: 0.85rem;
+      opacity: 0.75;
+      max-width: 480px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      margin: 1.25rem auto;
+      max-width: 300px;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      opacity: 0.55;
+    }
+
+    /* ── SCROLL TO TOP ── */
+    #scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 50;
+    }
+
+    #scroll-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    [dir="rtl"] #scroll-top {
+      right: auto;
+      left: 2rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .mobile-genus-nav { display: block; position: sticky; top: var(--header-h); z-index: 90; }
+      main { padding: 1.5rem 1rem 3rem; }
+      .hero { height: 280px; }
+      .hero-title { font-size: 2rem; }
+      .genus-card-top { flex-direction: column; }
+      .genus-img-wrap { width: 100%; height: 180px; }
+      .header-logo .logo-text { font-size: 0.95rem; }
+      .tab-btn { font-size: 0.78rem; padding: 0.7rem 0.5rem; }
+      .care-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 0 1rem; }
+      .hero-title { font-size: 1.6rem; }
+      .hero-sub { font-size: 0.95rem; }
+      .genus-header-info { padding: 1.25rem; }
+      .tab-content { padding: 1.25rem; }
+    }
+
+    /* ── UTILITY ── */
+    .section-intro {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      padding: 0.75rem 1rem;
+      background: #edf5ed;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+
+    [dir="rtl"] .section-intro {
+      border-left: none;
+      border-right: 3px solid var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-logo">
+    <span class="logo-icon">🌿</span>
+    <div class="logo-text">
+      Israeli Aroids Community
+      <span class="logo-sub" id="header-sub">Knowledge Base &amp; Care Guide</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="lang-toggle" id="lang-toggle" onclick="toggleLang()">עברית</button>
+  </div>
+</header>
+
+<div class="hero">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1545165375-25569642f4be?auto=format&fit=crop&w=1200&q=80" alt="Tropical aroids collection">
+  <div class="hero-overlay">
+    <h1 class="hero-title" id="hero-title">Israeli Aroids Community</h1>
+    <p class="hero-sub" id="hero-sub">Your complete care reference for tropical aroids — 11 genera, expert guidance in English &amp; Hebrew</p>
+    <div class="hero-badges">
+      <span class="hero-badge" id="badge1">11 Genera</span>
+      <span class="hero-badge" id="badge2">Care Guides</span>
+      <span class="hero-badge" id="badge3">Pest Solutions</span>
+      <span class="hero-badge" id="badge4">Propagation Methods</span>
+    </div>
+  </div>
+</div>
+
+<nav class="mobile-genus-nav" id="mobile-nav"></nav>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-heading" id="sidebar-heading">Genera</div>
+    <nav id="sidebar-nav"></nav>
+  </aside>
+  <main id="main-content">
+    <div id="genera-container"></div>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-title" id="footer-title">Israeli Aroids Community</div>
+  <p class="footer-sub" id="footer-sub">A passion-driven knowledge base for Israeli tropical plant enthusiasts. Grow green, grow together.</p>
+  <hr class="footer-divider">
+  <p class="footer-copy" id="footer-copy">&copy; 2024 Israeli Aroids Community &middot; All care information is for educational purposes</p>
+</footer>
+
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+// ─────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────
+const generaData = [
+  {
+    id: "monstera",
+    unsplash: "monstera,plant",
+    tags: { en: ["Fenestrations", "Climbing", "Iconic"], he: ["פנסטרציות", "מטפס", "איקוני"] },
+    en: {
+      name: "Monstera",
+      hebrew: "מונסטרה",
+      tagline: "The iconic split-leaf philodendron — dramatic fenestrations, forgiving nature, and stunning visual impact.",
+      care: {
+        light: "Bright indirect light; 2–4 hours filtered sun daily; east or west window ideal; avoid direct midday sun; variegated forms need more light.",
+        water: "Water when top 50% of soil is dry (every 7–10 days summer, 14–21 days winter); water until drains from bottom; empty saucer after 30 min. Overwatering signs: yellow lower leaves, mushy stems, fungus gnats. Underwatering: curling leaves, crispy brown edges.",
+        humidity: "60–80% ideal; minimum 50%; use pebble tray or humidifier; avoid misting.",
+        temp: "18–30°C (64–86°F) optimal; minimum 13°C (55°F); avoid cold drafts.",
+        mix: "40% potting soil + 30% perlite + 20% orchid bark + 10% worm castings — chunky well-draining mix mimics forest floor."
+      },
+      problems: [
+        { symptom: "Yellow leaves", cause: "Overwatering / root rot", fix: "Let dry, check roots, trim rotten, repot in fresh mix." },
+        { symptom: "Brown crispy edges", cause: "Low humidity / underwatering / fertilizer burn", fix: "Increase humidity above 60%, check soil moisture, flush soil to remove salt." },
+        { symptom: "No fenestrations", cause: "Insufficient light or young plant", fix: "Move to brighter indirect light; fenestrations develop with maturity." },
+        { symptom: "Spider mites", cause: "Low humidity, dry conditions", fix: "Isolate, blast with water, neem oil spray (5ml neem + 2ml dish soap + 1L water) every 5 days for 3 weeks." },
+        { symptom: "Root rot", cause: "Overwatering + poor drainage", fix: "Unpot, trim black/mushy roots, dust with cinnamon, repot in chunky mix." }
+      ],
+      propagation: [
+        { method: "Stem cutting with node", season: "Spring / Summer", steps: "Cut below node with 1+ leaf; callus 2–4h; root in water (change every 5–7 days), LECA, or sphagnum. Roots in 3–6 weeks in water, 4–8 weeks in sphagnum. Transfer to soil at 3–5cm roots. Fastest at 22–28°C." },
+        { method: "Air layering", season: "Large specimens", steps: "Select stem below node; make 2cm upward cut; pack wet sphagnum; wrap with plastic; roots in 6–12 weeks; sever below root ball and pot." }
+      ]
+    },
+    he: {
+      name: "מונסטרה",
+      hebrew: "Monstera",
+      tagline: "הצמח האיקוני עם עלי הסדקים — פנסטרציות דרמטיות, טבע סלחני, ואפקט חזותי מרהיב.",
+      care: {
+        light: "אור עקיף בהיר; 2–4 שעות שמש מסוננת; חלון מזרחי/מערבי אידיאלי; הימנע משמש ישירה; זנים ורידים צריכים יותר אור.",
+        water: "כאשר 50% מהאדמה יבשה (7–10 ימים בקיץ, 14–21 בחורף); עד שיוצא מהנקב; רוקן צלחת אחרי 30 דקות. סימני יתר: עלים צהובים, גבעולים רכים. סימני חסר: עלים מסולסלים, קצוות חומות.",
+        humidity: "60–80% אידיאלי; מינימום 50%; מגש חצץ או מכשיר לחות; הימנע ריסוס.",
+        temp: "18–30°C (64–86°F); מינימום 13°C (55°F); הימנע מטיוטות קרות.",
+        mix: "40% אדמת גידול + 30% פרליט + 20% קליפות תזמורת + 10% זבל תולעים."
+      },
+      problems: [
+        { symptom: "עלים צהובים", cause: "השקיה יתר / ריקבון שורשים", fix: "ייבש, בדוק שורשים, גזור רקובים, שתול מחדש בתערובת טרייה." },
+        { symptom: "קצוות חומות ויבשות", cause: "לחות נמוכה / השקיה חסרה / שריפת דשן", fix: "הגבר לחות מעל 60%, בדוק לחות אדמה, שטוף אדמה להסרת מלחים." },
+        { symptom: "ללא פנסטרציות", cause: "אור לא מספיק או צמח צעיר", fix: "הזז לאור עקיף בהיר יותר; פנסטרציות מתפתחות עם הבגרות." },
+        { symptom: "קרדית עכביש", cause: "לחות נמוכה, תנאים יבשים", fix: "בודד, פרוץ במים, רסס שמן נים (5 מ\"ל נים + 2 מ\"ל סבון + 1 ל' מים) כל 5 ימים, 3 שבועות." },
+        { symptom: "ריקבון שורשים", cause: "השקיה יתר + ניקוז לקוי", fix: "הוצא, גזור שורשים שחורים/רכים, אבק עם קנמון, שתול מחדש בתערובת גסה." }
+      ],
+      propagation: [
+        { method: "גזירת גבעול עם קשר", season: "אביב / קיץ", steps: "גזור מתחת לקשר עם עלה; ייבש 2–4 שעות; שרשור במים (החלף כל 5–7 ימים), LECA, או ספגנום. שורשים תוך 3–6 שבועות במים, 4–8 שבועות בספגנום. העבר לאדמה ב-3–5 ס\"מ שורשים. המהיר ביותר ב-22–28°C." },
+        { method: "שרשור אוויר", season: "לדוגמאות גדולות", steps: "בחר גבעול מתחת לקשר; חתוך קצת כלפי מעלה; עטוף בספגנום רטוב; כסה בניילון; שורשים תוך 6–12 שבועות; גזור מתחת לכדור השורשים ושתול." }
+      ]
+    }
+  },
+  {
+    id: "alocasia",
+    unsplash: "alocasia,plant",
+    tags: { en: ["Dramatic", "Humidity-Loving", "Corm Division"], he: ["דרמטי", "אוהב לחות", "חלוקת פקעות"] },
+    en: {
+      name: "Alocasia",
+      hebrew: "אלוקסיה",
+      tagline: "Dramatic jewel of the aroid world — breathtaking foliage, high humidity demands, and rewarding corm propagation.",
+      care: {
+        light: "Bright indirect light essential; 3–6 hours filtered sun; north or east window ideal; variegated forms need even brighter conditions; never direct sun.",
+        water: "Water when top 25–30% of soil is dry; very sensitive to overwatering — #1 killer; use filtered or rainwater; less in winter. Overwatering signs: yellowing, corm rot, stem collapse. Underwatering: drooping, curling, dry edges.",
+        humidity: "70–85% ideal; minimum 60%; critical — use humidifier; avoid dry central heating; will drop leaves in low humidity.",
+        temp: "18–28°C (65–82°F); minimum 15°C (59°F); very cold-sensitive.",
+        mix: "30% potting soil + 40% perlite + 20% orchid bark + 10% coarse sand — excellent drainage is non-negotiable."
+      },
+      problems: [
+        { symptom: "Leaf drop / dormancy", cause: "Seasonal dormancy, temperature shock, or repotting stress", fix: "Reduce watering, keep warm and humid, corm stays alive even with no leaves." },
+        { symptom: "Corm rot", cause: "Overwatering + poor drainage", fix: "Unpot immediately, find corm, remove all rotten parts, dust with fungicide, let dry 1–2 days, repot in very well-draining mix." },
+        { symptom: "Thrips", cause: "Common indoor pest", fix: "Isolate, remove severely affected leaves, apply spinosad or neem oil every 5–7 days for 4–6 weeks." },
+        { symptom: "Spider mites", cause: "Low humidity, especially in winter", fix: "Increase humidity immediately, wipe with neem solution, apply miticide weekly for 3 weeks." },
+        { symptom: "Brown leaf tips / edges", cause: "Low humidity, fluoride/chlorine sensitivity", fix: "Use filtered water, increase humidity, avoid fertilizer buildup." }
+      ],
+      propagation: [
+        { method: "Corm division", season: "Spring, when repotting", steps: "Unpot, shake off soil, locate small bulb-like corms on roots, separate gently, let dry 30 min, plant 2–3cm deep in moist perlite/sphagnum, keep warm 25°C+, high humidity, no direct sun. Sprouting in 4–10 weeks." },
+        { method: "Stem offset division", season: "Year-round", steps: "Look for pups at base, gently separate with own roots using clean knife, pot separately, keep high humidity 2–4 weeks during establishment." }
+      ]
+    },
+    he: {
+      name: "אלוקסיה",
+      hebrew: "Alocasia",
+      tagline: "היהלום הדרמטי של עולם האריואידים — עלווה מרהיבה, דרישות לחות גבוהות, והרבייה מתגמלת בפקעות.",
+      care: {
+        light: "אור עקיף בהיר חיוני; 3–6 שעות שמש מסוננת; חלון צפוני/מזרחי אידיאלי; לעולם לא שמש ישירה.",
+        water: "כאשר 25–30% מהאדמה יבשה; רגישה מאוד להשקיה יתר — גורם מוות מספר 1; מים מסוננים; פחות בחורף. סימני יתר: צהבה, ריקבון פקעת. סימני חסר: שפיפה, עלים מסולסלים.",
+        humidity: "70–85% אידיאלי; מינימום 60%; קריטי — מכשיר לחות; תוריד עלים בלחות נמוכה.",
+        temp: "18–28°C (65–82°F); מינימום 15°C (59°F); רגישה מאוד לקור.",
+        mix: "30% אדמת גידול + 40% פרליט + 20% קליפות תזמורת + 10% חול גס — ניקוז מצוין הוא חובה."
+      },
+      problems: [
+        { symptom: "נשירת עלים / תרדמה", cause: "תרדמה עונתית, זעזוע טמפרטורה, או לחץ עיצוב", fix: "הפחת השקיה, שמור חמים ולח, הפקעת חיה גם ללא עלים." },
+        { symptom: "ריקבון פקעת", cause: "השקיה יתר + ניקוז לקוי", fix: "הוצא מיידית, מצא פקעת, הסר כל הרקוב, אבק בקנמון, ייבש 1–2 ימים, שתול מחדש בתערובת מנקזת מאוד." },
+        { symptom: "טריפסים", cause: "מזיק פנים נפוץ", fix: "בודד, הסר עלים פגועים קשה, רסס ספינוסד או שמן נים כל 5–7 ימים, 4–6 שבועות." },
+        { symptom: "קרדית עכביש", cause: "לחות נמוכה, בעיקר בחורף", fix: "הגבר לחות מיידית, נגב בתמיסת נים, רסס מיטיציד מדי שבוע 3 שבועות." },
+        { symptom: "קצוות / שפות עלים חומות", cause: "לחות נמוכה, רגישות לפלואוריד/כלור", fix: "מים מסוננים, הגבר לחות, הימנע הצטברות דשן." }
+      ],
+      propagation: [
+        { method: "חלוקת פקעות", season: "אביב, בעת עיצוב", steps: "הוצא, נער אדמה, מצא פקעות קטנות בצורת בצל בשורשים, הפרד בעדינות, ייבש 30 דקות, שתול 2–3 ס\"מ עמוק בפרליט/ספגנום לח, שמור חמים 25°C+, לחות גבוהה. נביטה תוך 4–10 שבועות." },
+        { method: "חלוקת יחורי גבעול", season: "כל השנה", steps: "חפש פרחי בת בבסיס, הפרד בעדינות עם שורשים בסכין נקיה, שתול בנפרד, שמור לחות גבוהה 2–4 שבועות בזמן היסטלות." }
+      ]
+    }
+  },
+  {
+    id: "anthurium",
+    unsplash: "anthurium,plant",
+    tags: { en: ["Epiphytic", "Velvet Leaves", "Long-Flowering"], he: ["אפיפיט", "עלים קטיפתיים", "פריחה ארוכה"] },
+    en: {
+      name: "Anthurium",
+      hebrew: "אנתוריום",
+      tagline: "Epiphytic elegance — waxy spathes, stunning velvet-leaf collector species, and a love for excellent aeration.",
+      care: {
+        light: "Bright indirect light; east or west window ideal; velvet-leaf species prefer medium-bright indirect; never direct sun which bleaches spathes.",
+        water: "Water when top 30–40% of soil is dry; once every 7–10 days summer; use distilled/rainwater for velvet-leaf species. Overwatering signs: root rot, yellowing, black spots. Underwatering: drooping, pale flowers, dry tips.",
+        humidity: "60–80% ideal; minimum 55%; especially important for velvet-leaf species; consider humidity cabinet for rare anthuriums.",
+        temp: "18–28°C (65–82°F); minimum 15°C (59°F); consistent temperatures preferred.",
+        mix: "50% orchid bark + 30% perlite + 10% coco coir + 10% sphagnum — anthuriums are epiphytic, need excellent aeration, never heavy soil alone."
+      },
+      problems: [
+        { symptom: "Yellowing leaves", cause: "Normal aging OR overwatering", fix: "Check roots; healthy = natural cycling; mushy roots = repot in well-draining mix." },
+        { symptom: "Black leaf tips / spots", cause: "Bacterial infection (Xanthomonas), calcium deficiency, cold water damage", fix: "Remove affected leaves, avoid wetting leaves, improve air circulation, copper-based bactericide." },
+        { symptom: "Mealybugs", cause: "Common sap-sucking pest", fix: "Remove with rubbing alcohol on cotton swab, spray diluted neem oil or insecticidal soap weekly for 1 month." },
+        { symptom: "Not flowering", cause: "Insufficient light or immaturity", fix: "Move to brighter location, fertilize with phosphorus-rich fertilizer (10-30-20) monthly in growing season." },
+        { symptom: "Pale spathe color", cause: "Too much direct light or nutrient deficiency", fix: "Move away from direct sun, feed with balanced fertilizer." }
+      ],
+      propagation: [
+        { method: "Stem cutting", season: "Spring – Summer", steps: "Cut stem with 2+ nodes and 1–2 leaves; dip in rooting hormone (optional); root in sphagnum, LECA, or water; 80%+ humidity speeds rooting dramatically; roots in 4–8 weeks; pot at 3–5cm." },
+        { method: "Division", season: "When repotting", steps: "Identify separate crowns, tease apart or cut with sterilized knife, each division needs own roots, pot individually, high humidity 2–3 weeks; best in spring." }
+      ]
+    },
+    he: {
+      name: "אנתוריום",
+      hebrew: "Anthurium",
+      tagline: "אלגנטיות אפיפיטית — ספאטות שעוניות, זני עלים קטיפתיים מרהיבים, ואהבה לאוורור מצוין.",
+      care: {
+        light: "אור עקיף בהיר; חלון מזרחי/מערבי אידיאלי; עלים קטיפתיים מעדיפים אור עקיף בינוני-בהיר; לעולם לא שמש ישירה.",
+        water: "כאשר 30–40% מהאדמה יבשה; פעם בשבוע-עשרה ימים בקיץ; מים מזוקקים/גשמים לזנים קטיפתיים. סימני יתר: ריקבון שורשים, צהבה, כתמים שחורים. סימני חסר: שפיפה, פרחים חיוורים.",
+        humidity: "60–80% אידיאלי; מינימום 55%; חשוב במיוחד לזנים קטיפתיים; שקול ארון לחות לאנתוריומים נדירים.",
+        temp: "18–28°C (65–82°F); מינימום 15°C (59°F); עדיפות לטמפרטורות עקביות.",
+        mix: "50% קליפות תזמורת + 30% פרליט + 10% קוקו קויר + 10% ספגנום — אנתוריומים הם אפיפיטים, צריכים אוורור מצוין."
+      },
+      problems: [
+        { symptom: "עלים צהובים", cause: "הזדקנות טבעית או השקיה יתר", fix: "בדוק שורשים; בריאים = מחזור טבעי; שורשים רכים = שתול מחדש בתערובת מנקזת." },
+        { symptom: "קצוות / כתמים שחורים", cause: "זיהום בקטריאלי (Xanthomonas), מחסור סידן, נזק ממים קרים", fix: "הסר עלים פגועים, הימנע הרטבת עלים, שפר אוורור, בקטריציד על בסיס נחושת." },
+        { symptom: "קוצניות", cause: "מזיק מוצץ מיץ נפוץ", fix: "הסר עם אלכוהול שפשוף על גבי מטוש, רסס שמן נים מדולל או סבון חרקים מדי שבוע חודש." },
+        { symptom: "ללא פריחה", cause: "אור לא מספיק או חוסר בגרות", fix: "הזז למיקום בהיר יותר, דשן בדשן עשיר זרחן (10-30-20) חודשי בעונת גידול." },
+        { symptom: "ספאטה חיוורת", cause: "שמש ישירה יתרה או מחסור תזונתי", fix: "הרחק משמש ישירה, האכל בדשן מאוזן." }
+      ],
+      propagation: [
+        { method: "גזירת גבעול", season: "אביב – קיץ", steps: "גזור גבעול עם 2+ קשרים ו-1–2 עלים; טבול בהורמון שרשור (אופציונלי); שרשור בספגנום, LECA, או מים; 80%+ לחות מאיץ שרשור דרסטית; שורשים תוך 4–8 שבועות." },
+        { method: "חלוקה", season: "בעת עיצוב", steps: "זהה כתרים נפרדים, הפרד בסכין עקרה, כל חלוקה צריכה שורשים עצמאיים, שתול בנפרד, לחות גבוהה 2–3 שבועות." }
+      ]
+    }
+  },
+  {
+    id: "philodendron",
+    unsplash: "philodendron,plant",
+    tags: { en: ["Versatile", "Climber", "Velvety Forms"], he: ["רב-גוני", "מטפס", "זנים קטיפתיים"] },
+    en: {
+      name: "Philodendron",
+      hebrew: "פילודנדרון",
+      tagline: "The ultimate aroid genus — hundreds of species from low-light survivors to velvet-leafed collector rarities.",
+      care: {
+        light: "Adaptable — bright indirect to medium indirect; climbing species prefer brighter; self-heading species tolerate lower light; avoid direct afternoon sun.",
+        water: "Water when top 50% of soil is dry; every 7–14 days; more drought-tolerant than Alocasia; less in winter. Overwatering signs: yellowing from lower leaves, root rot smell. Underwatering: drooping, slightly curled leaves.",
+        humidity: "50–70% ideal; minimum 40%; more adaptable to average indoor humidity; velvet-leaf species (Gloriosum, Verrucosum) need 65%+.",
+        temp: "16–30°C (61–86°F); minimum 12°C (54°F); adaptable.",
+        mix: "50% potting soil + 30% perlite + 10% orchid bark + 10% worm castings — forgiving mix with nutrients and drainage."
+      },
+      problems: [
+        { symptom: "Yellowing leaves", cause: "Overwatering or poor drainage", fix: "Adjust watering, ensure drainage holes, consider repotting to more porous mix." },
+        { symptom: "Leggy growth", cause: "Insufficient light", fix: "Move to brighter location, add grow light, prune to encourage branching." },
+        { symptom: "Thrips", cause: "Very common, especially in greenhouse conditions", fix: "Systemic insecticide (imidacloprid soil drench most effective), neem oil as supplement." },
+        { symptom: "Root rot", cause: "Persistent overwatering", fix: "Emergency repot, trim rotten roots, hydrogen peroxide drench (3% H2O2 diluted 1:4), reduce watering dramatically." },
+        { symptom: "Cold damage", cause: "Temperature below 10°C or cold drafts", fix: "Move to warmer location, remove damaged leaves, do not water cold plants." }
+      ],
+      propagation: [
+        { method: "Stem tip cutting", season: "Spring – Summer", steps: "Take 10–15cm cutting with 2–3 nodes and 1–2 leaves; remove bottom leaves; root in water (change every 5–7 days), sphagnum, or moist perlite. Water roots in 2–5 weeks; transfer at 3–5cm." },
+        { method: "Single node cutting", season: "Spring – Summer", steps: "Can propagate without leaves from a single node; cut so node is centered in 2–3cm stem section; plant node facing up in moist sphagnum; cover with bag; leaf and roots emerge in 4–10 weeks." }
+      ]
+    },
+    he: {
+      name: "פילודנדרון",
+      hebrew: "Philodendron",
+      tagline: "סוג האריואיד האולטימטיבי — מאות מינים, מהישרדים באור נמוך ועד נדירויות קטיפתיות למאספים.",
+      care: {
+        light: "מסתגל — בהיר עד בינוני; זנים מטפסים מעדיפים בהיר יותר; זנים עצמאיים מסתגלים לאור נמוך; הימנע משמש אחר הצהריים.",
+        water: "כאשר 50% מהאדמה יבשה; 7–14 ימים; עמידים יותר לבצורת מאלוקסיה; פחות בחורף. סימני יתר: צהבה מעלים תחתיים, ריח ריקבון. סימני חסר: שפיפה, עלים מסולסלים קלות.",
+        humidity: "50–70% אידיאלי; מינימום 40%; זנים קטיפתיים (Gloriosum, Verrucosum) צריכים 65%+.",
+        temp: "16–30°C (61–86°F); מינימום 12°C (54°F); מסתגל.",
+        mix: "50% אדמת גידול + 30% פרליט + 10% קליפות תזמורת + 10% זבל תולעים — תערובת סלחנית עם נוטריינטים וניקוז."
+      },
+      problems: [
+        { symptom: "עלים צהובים", cause: "השקיה יתר או ניקוז לקוי", fix: "כוון השקיה, ודא חורי ניקוז, שקול עיצוב לתערובת יותר מאוורת." },
+        { symptom: "גדילה ארוכה ודלילה", cause: "אור לא מספיק", fix: "הזז למיקום בהיר, הוסף נורת גידול, גזום לעידוד התפצלות." },
+        { symptom: "טריפסים", cause: "נפוץ מאוד, בעיקר בתנאי חממה", fix: "חומר הדברה מערכתי (imidacloprid השקיה לאדמה הכי יעיל), שמן נים כתוספת." },
+        { symptom: "ריקבון שורשים", cause: "השקיה יתר מתמשכת", fix: "עיצוב חירום, גזור שורשים רקובים, שקה בפרוקסיד מימן (H2O2 3% מדולל 1:4), הפחת השקיה דרסטית." },
+        { symptom: "נזק מקור", cause: "טמפרטורה מתחת 10°C או טיוטות קרות", fix: "הזז למיקום חמים, הסר עלים פגועים, אל תשקה צמחים קרים." }
+      ],
+      propagation: [
+        { method: "גזירת קצה גבעול", season: "אביב – קיץ", steps: "10–15 ס\"מ עם 2–3 קשרים ו-1–2 עלים; הסר עלים תחתיים; שרשור במים (החלף כל 5–7 ימים), ספגנום, או פרליט לח. שורשים תוך 2–5 שבועות; העבר ב-3–5 ס\"מ." },
+        { method: "גזירת קשר בודד", season: "אביב – קיץ", steps: "ניתן לשרשר ללא עלים מקשר בודד; גזור כך שהקשר במרכז 2–3 ס\"מ גבעול; שתול קשר כלפי מעלה בספגנום לח; כסה בשקית; עלה ושורשים תוך 4–10 שבועות." }
+      ]
+    }
+  },
+  {
+    id: "epipremnum",
+    unsplash: "pothos,plant",
+    tags: { en: ["Beginner-Friendly", "Fast Rooting", "Adaptable"], he: ["למתחילים", "שרשור מהיר", "מסתגל"] },
+    en: {
+      name: "Epipremnum",
+      hebrew: "אפיפרמנום / פוטוס",
+      tagline: "The perfect beginner aroid — indestructible, fast-growing, roots in water in weeks, and available in stunning varieties.",
+      care: {
+        light: "Extremely adaptable; survives low light but best in bright indirect; Golden Pothos most tolerant; N'Joy, Manjula, variegated forms need more light to maintain variegation; avoid direct sun which bleaches.",
+        water: "Water when top 50–75% of soil is dry; very drought-tolerant; beginner-friendly; every 1–2 weeks. Overwatering: yellowing, mushy stems, fungus gnats. Underwatering: wilting, dry wrinkled leaves (recovers quickly).",
+        humidity: "50–70% ideal; minimum 40%; very adaptable — least humidity-demanding aroid; grows well in average indoor conditions.",
+        temp: "15–30°C (59–86°F); minimum 10°C (50°F); very cold-tolerant.",
+        mix: "60% potting soil + 30% perlite + 10% worm castings — very forgiving of soil, key is drainage."
+      },
+      problems: [
+        { symptom: "Loss of variegation", cause: "Insufficient light", fix: "Move to brighter location; variegated forms need very bright indirect light." },
+        { symptom: "Yellowing leaves", cause: "Overwatering (most common) or very low light", fix: "Check soil, reduce watering frequency, move to brighter spot." },
+        { symptom: "Root rot", cause: "Persistent overwatering", fix: "Trim affected stems to healthy tissue, repot in dry mix, withhold water for 1 week." },
+        { symptom: "Leggy / sparse growth", cause: "Low light", fix: "Improve lighting, prune back to encourage branching from dormant nodes." },
+        { symptom: "Mealybugs", cause: "Common pest", fix: "Alcohol wipe, neem oil spray, repeat weekly for 3–4 weeks." }
+      ],
+      propagation: [
+        { method: "Stem cutting in water", season: "Any time of year", steps: "Pothos root year-round; cut just below node leaving 1–2 leaves; remove submerged leaves; place in clean water in bright indirect light; change water every 5–7 days; roots appear in 1–3 weeks (fastest of all aroids); transfer to soil at 3–5cm." },
+        { method: "Layering", season: "Year-round", steps: "Pin a vine node to moist soil in a separate pot while still attached; roots form in 2–4 weeks; cut once rooted." }
+      ]
+    },
+    he: {
+      name: "אפיפרמנום / פוטוס",
+      hebrew: "Epipremnum",
+      tagline: "אריואיד המתחיל המושלם — בלתי ניתן להשמדה, גדל מהר, משרשר במים תוך שבועות, ובזנים מרהיבים.",
+      care: {
+        light: "מסתגל מאוד; שורד באור נמוך אך הכי טוב באור עקיף בהיר; Golden Pothos הסלחני ביותר; זנים ורידים צריכים יותר אור; הימנע משמש ישירה.",
+        water: "כאשר 50–75% מהאדמה יבשה; עמיד מאוד לבצורת; ידידותי למתחילים; כל 1–2 שבועות. השקיה יתר: צהבה, גבעולים רכים. חסר: כמישה, עלים מקומטים (מתאושש מהר).",
+        humidity: "50–70% אידיאלי; מינימום 40%; מאוד מסתגל — האריואיד הפחות דורשני בלחות; גדל טוב בתנאי פנים ממוצעים.",
+        temp: "15–30°C (59–86°F); מינימום 10°C (50°F); עמיד מאוד לקור.",
+        mix: "60% אדמת גידול + 30% פרליט + 10% זבל תולעים — סלחן מאוד לאדמה, המפתח הוא ניקוז."
+      },
+      problems: [
+        { symptom: "אובדן ורידים", cause: "אור לא מספיק", fix: "הזז למיקום בהיר יותר; זנים ורידים צריכים אור עקיף בהיר מאוד." },
+        { symptom: "עלים צהובים", cause: "השקיה יתר (הנפוץ ביותר) או אור נמוך מאוד", fix: "בדוק אדמה, הפחת תדירות השקיה, הזז למקום בהיר יותר." },
+        { symptom: "ריקבון שורשים", cause: "השקיה יתר מתמשכת", fix: "גזור גבעולים פגועים לרקמה בריאה, שתול מחדש בתערובת יבשה, עצור השקיה שבוע." },
+        { symptom: "גדילה ארוכה/דלילה", cause: "אור נמוך", fix: "שפר תאורה, גזום לעידוד התפצלות מקשרים רדומים." },
+        { symptom: "קוצניות", cause: "מזיק נפוץ", fix: "ניגוב אלכוהול, רסס שמן נים, חזור מדי שבוע 3–4 שבועות." }
+      ],
+      propagation: [
+        { method: "גזירת גבעול במים", season: "כל עת בשנה", steps: "פוטוס משרשר כל השנה; גזור מתחת לקשר עם 1–2 עלים; הסר עלים שיושקעו במים; הנח במים נקיים באור עקיף בהיר; החלף מים כל 5–7 ימים; שורשים תוך 1–3 שבועות (המהיר מכל האריואידים); העבר לאדמה ב-3–5 ס\"מ." },
+        { method: "שרשור שכבות", season: "כל השנה", steps: "הצמד קשר גפן לאדמה לחה בעציץ נפרד כשעדיין מחובר; שורשים תוך 2–4 שבועות; גזור לאחר שרשור." }
+      ]
+    }
+  },
+  {
+    id: "aglaonema",
+    unsplash: "aglaonema,plant",
+    tags: { en: ["Office-Friendly", "Low Light", "Colorful"], he: ["למשרד", "אור נמוך", "צבעוני"] },
+    en: {
+      name: "Aglaonema",
+      hebrew: "אגלאונמה",
+      tagline: "The office champion — spectacular foliage in shades of red, pink, green and silver, tolerates neglect beautifully.",
+      care: {
+        light: "Very adaptable to lower light; green varieties tolerate deep shade; colorful varieties (Red, Pink, Orange) need bright indirect light to maintain color; never direct sun; ideal for offices.",
+        water: "Water when top 50% of soil is dry; every 7–14 days; very forgiving of drought. Overwatering: yellowing, mushy stem base, root rot. Underwatering: leaf curl, drooping.",
+        humidity: "50–70% ideal; minimum 40%; very adaptable — great for typical indoor conditions.",
+        temp: "18–27°C (64–81°F); minimum 15°C (59°F); very cold-sensitive; avoid cold drafts.",
+        mix: "60% potting soil + 30% perlite + 10% orchid bark — tolerates more moisture than many aroids."
+      },
+      problems: [
+        { symptom: "Color reverting to green", cause: "Insufficient light for colored varieties", fix: "Move to brighter indirect light location." },
+        { symptom: "Yellow lower leaves", cause: "Overwatering or natural aging", fix: "Check moisture pattern; if always wet, adjust watering." },
+        { symptom: "Brown crispy leaf tips", cause: "Low humidity, fluoride sensitivity, or fertilizer salt buildup", fix: "Use filtered water, flush soil occasionally, increase humidity." },
+        { symptom: "Root rot", cause: "Overwatering", fix: "Repot, trim rotten roots, adjust watering schedule." },
+        { symptom: "Spider mites", cause: "Dry conditions", fix: "Neem oil spray, increase humidity, regular leaf wiping." }
+      ],
+      propagation: [
+        { method: "Stem cuttings", season: "Spring – Summer", steps: "Cut 10–15cm stem with 3–4 leaves; callus 2 hours; root in water or moist potting mix; roots in 4–8 weeks." },
+        { method: "Division at repotting", season: "Spring", steps: "Separate crown/offsets; ensure each division has roots; pot individually; water sparingly until established." }
+      ]
+    },
+    he: {
+      name: "אגלאונמה",
+      hebrew: "Aglaonema",
+      tagline: "אלופת המשרד — עלווה מרהיבה בגוונים אדומים, ורודים, ירוקים וכסופים, עמידה להזנחה בצורה מרשימה.",
+      care: {
+        light: "מסתגל מאוד לאור נמוך; זנים ירוקים מסבלים צל עמוק; זנים צבעוניים (אדום, ורוד, כתום) צריכים אור עקיף בהיר; לעולם לא שמש; אידיאלי למשרדים.",
+        water: "כאשר 50% מהאדמה יבשה; 7–14 ימים; סלחן מאוד לבצורת. השקיה יתר: צהבה, בסיס גבעול רך. חסר: עלים מסולסלים, שפיפה.",
+        humidity: "50–70% אידיאלי; מינימום 40%; מסתגל מצוין לתנאי פנים טיפוסיים.",
+        temp: "18–27°C (64–81°F); מינימום 15°C (59°F); רגיש מאוד לקור; הימנע מטיוטות.",
+        mix: "60% אדמת גידול + 30% פרליט + 10% קליפות תזמורת — מסבל לחות יותר מרוב האריואידים."
+      },
+      problems: [
+        { symptom: "חזרה לירוק", cause: "אור לא מספיק לזנים צבעוניים", fix: "הזז למיקום עם אור עקיף בהיר." },
+        { symptom: "עלים תחתיים צהובים", cause: "השקיה יתר או הזדקנות טבעית", fix: "בדוק דפוס לחות; אם תמיד רטוב, כוון השקיה." },
+        { symptom: "קצוות עלים חומות ויבשות", cause: "לחות נמוכה, רגישות לפלואוריד, או הצטברות מלחי דשן", fix: "מים מסוננים, שטוף אדמה מדי פעם, הגבר לחות." },
+        { symptom: "ריקבון שורשים", cause: "השקיה יתר", fix: "שתול מחדש, גזור שורשים רקובים, כוון לוח השקיה." },
+        { symptom: "קרדית עכביש", cause: "תנאים יבשים", fix: "רסס שמן נים, הגבר לחות, ניגוב עלים קבוע." }
+      ],
+      propagation: [
+        { method: "גזירות גבעול", season: "אביב – קיץ", steps: "10–15 ס\"מ גבעול עם 3–4 עלים; ייבש 2 שעות; שרשור במים או אדמת גידול לחה; שורשים תוך 4–8 שבועות." },
+        { method: "חלוקה בעת עיצוב", season: "אביב", steps: "הפרד כתרים/יחורים; ודא שלכל חלוקה יש שורשים; שתול בנפרד; השקה מועטה עד היסטלות." }
+      ]
+    }
+  },
+  {
+    id: "syngonium",
+    unsplash: "syngonium,plant",
+    tags: { en: ["Arrowhead", "Fast-Rooting", "Pink Varieties"], he: ["ראש חץ", "שרשור מהיר", "זנים ורודים"] },
+    en: {
+      name: "Syngonium",
+      hebrew: "סינגוניום",
+      tagline: "The shapeshifter — starts as a compact arrowhead, transforms into a dramatic climber with multi-lobed mature leaves.",
+      care: {
+        light: "Medium to bright indirect; green forms adapt to low light; pink/variegated forms (Neon Robusta, Albo, Pink Splash) need brighter light to maintain color; avoid direct sun.",
+        water: "Water when top 50% of soil is dry; every 7–10 days summer; more drought-tolerant than appearance suggests. Overwatering: yellowing, mushy stems. Underwatering: drooping, light-colored crispy patches.",
+        humidity: "50–70% ideal; minimum 40%; higher humidity keeps leaves fuller and prevents browning.",
+        temp: "18–28°C (65–82°F); minimum 13°C (55°F); avoid cold drafts.",
+        mix: "60% potting soil + 30% perlite + 10% orchid bark — well-draining with some moisture retention."
+      },
+      problems: [
+        { symptom: "Mature lobing (losing arrowhead shape)", cause: "Normal maturation as plant climbs", fix: "Prune back to encourage juvenile arrowhead leaves, or let it climb for mature multi-lobed form." },
+        { symptom: "Pale / washed leaves", cause: "Too much direct sun or insufficient light for colored varieties", fix: "Adjust lighting to bright indirect." },
+        { symptom: "Root rot", cause: "Overwatering", fix: "Standard repot and root trim protocol." },
+        { symptom: "Fungus gnats", cause: "Consistently moist soil", fix: "Let soil dry more, sticky traps, Bacillus thuringiensis israelensis (BTi) to soil." },
+        { symptom: "Mealybugs", cause: "Common pest", fix: "Manual removal + neem oil spray." }
+      ],
+      propagation: [
+        { method: "Stem cutting in water", season: "Spring – Summer", steps: "Fastest-rooting aroid; cut stem with 1–2 nodes; root in warm water in 1–2 weeks; transfer to soil at 3cm+ roots; can also root in sphagnum in 2–4 weeks." }
+      ]
+    },
+    he: {
+      name: "סינגוניום",
+      hebrew: "Syngonium",
+      tagline: "המשנה-צורה — מתחיל כראש חץ קומפקטי, הופך למטפס דרמטי עם עלים בוגרים רב-אונתיים.",
+      care: {
+        light: "בינוני עד אור עקיף בהיר; זנים ירוקים מסתגלים לאור נמוך; זנים ורודים/ורידים צריכים אור בהיר יותר; הימנע משמש ישירה.",
+        water: "כאשר 50% מהאדמה יבשה; 7–10 ימים בקיץ; עמיד לבצורת יותר ממה שנראה. השקיה יתר: צהבה, גבעולים רכים. חסר: שפיפה, כתמים יבשים בהירים.",
+        humidity: "50–70% אידיאלי; מינימום 40%; לחות גבוהה שומרת עלים מלאים ומונעת חום.",
+        temp: "18–28°C (65–82°F); מינימום 13°C (55°F); הימנע מטיוטות קרות.",
+        mix: "60% אדמת גידול + 30% פרליט + 10% קליפות תזמורת — מנקז היטב עם שמירת לחות מסוימת."
+      },
+      problems: [
+        { symptom: "שינוי לצורה בוגרת (אובדן צורת ראש חץ)", cause: "בגרות טבעית כשהצמח מטפס", fix: "גזום לעידוד עלים צעירים בצורת חץ, או תן לו לטפס לצורה בוגרת רב-אונתית." },
+        { symptom: "עלים חיוורים/שטופים", cause: "שמש ישירה יתרה או אור לא מספיק לזנים צבעוניים", fix: "כוון תאורה לאור עקיף בהיר." },
+        { symptom: "ריקבון שורשים", cause: "השקיה יתר", fix: "עיצוב וגיזום שורשים סטנדרטי." },
+        { symptom: "יתושי ניקוז", cause: "אדמה רטובה כל הזמן", fix: "ייבש יותר בין השקיות, מלכודות דביקות, BTi (Bacillus thuringiensis israelensis) לאדמה." },
+        { symptom: "קוצניות", cause: "מזיק נפוץ", fix: "הסרה ידנית + רסס שמן נים." }
+      ],
+      propagation: [
+        { method: "גזירת גבעול במים", season: "אביב – קיץ", steps: "האריואיד המשרשר המהיר ביותר; גזור גבעול עם 1–2 קשרים; שרשור במים חמים תוך 1–2 שבועות; העבר לאדמה ב-3+ ס\"מ שורשים; ניתן גם בספגנום תוך 2–4 שבועות." }
+      ]
+    }
+  },
+  {
+    id: "zamioculcas",
+    unsplash: "zamioculcas,plant",
+    tags: { en: ["Drought-Proof", "Low Light", "Rhizome Storage"], he: ["עמיד לבצורת", "אור נמוך", "ריזומות"] },
+    en: {
+      name: "Zamioculcas",
+      hebrew: "זמיוקולקס / ZZ",
+      tagline: "The indestructible office stalwart — stores water in massive rhizomes, survives near-darkness, and forgives weeks of neglect.",
+      care: {
+        light: "Very low light tolerant — survives in near-dark conditions; best in medium indirect; can tolerate artificial light only; ideal for offices with no natural light; avoid prolonged direct sun.",
+        water: "Water ONLY when soil is completely dry (every 2–4 weeks); most drought-tolerant aroid; stores water in thick rhizomes; overwatering is the only serious threat. Overwatering signs: yellowing stems, mushy rhizomes.",
+        humidity: "40–60% ideal; tolerates very dry air — minimum 30%; most adaptable aroid for indoor conditions.",
+        temp: "15–30°C (59–86°F); minimum 8°C (46°F); very cold-tolerant.",
+        mix: "50% cactus/succulent mix + 30% perlite + 20% coarse sand — must drain extremely fast; near-cactus mix ideal."
+      },
+      problems: [
+        { symptom: "Yellow stems", cause: "Overwatering (most common) or too much direct sun", fix: "Dramatically reduce watering, check rhizomes, repot if rotting." },
+        { symptom: "Mushy rhizomes", cause: "Persistent overwatering", fix: "Remove all rotten tissue, dust with fungicide, let dry completely, repot in very porous mix, don't water for 2–3 weeks." },
+        { symptom: "Very slow growth", cause: "Normal ZZ behavior especially in low light and low temperatures", fix: "Move to brighter location, fertilize monthly in spring/summer, be patient." },
+        { symptom: "Black patches on leaves", cause: "Bacterial spot disease or cold damage", fix: "Remove affected leaflets, avoid wetting leaves, improve air circulation." },
+        { symptom: "No new growth for months", cause: "Low light, very dry soil, or winter", fix: "Move to brighter spot, ensure recent watering, wait — ZZ grows very slowly." }
+      ],
+      propagation: [
+        { method: "Leaf cutting (slowest but rewarding)", season: "Spring – Summer", steps: "Remove healthy leaflet with petiole; let cut end dry 30 min; plant 2cm deep in barely moist perlite/sand; keep at 25°C+ with moderate humidity; tiny rhizome forms in 6–12 months; new shoot emerges from rhizome — very slow process." },
+        { method: "Division", season: "Spring, when repotting", steps: "Separate rhizome clusters with sterilized knife; each needs 1–2 stems; let cut surfaces callus a few hours; best in spring." }
+      ]
+    },
+    he: {
+      name: "זמיוקולקס / ZZ",
+      hebrew: "Zamioculcas",
+      tagline: "אלוף העמידות של המשרד — מאגר מים בריזומות ענקיות, שורד בקרוב לחושך, ומוחל על שבועות של הזנחה.",
+      care: {
+        light: "מסבל אור נמוך מאוד — שורד בקרוב לחושך; הכי טוב באור עקיף בינוני; מסבל אור מלאכותי בלבד; אידיאלי למשרדים ללא אור טבעי; הימנע משמש ישירה ממושכת.",
+        water: "השקה רק כאשר האדמה יבשה לחלוטין (2–4 שבועות); האריואיד העמיד ביותר לבצורת; מאגר מים בריזומות עבות; השקיה יתר — האיום היחיד. סימני יתר: גבעולים צהובים, ריזומות רכות.",
+        humidity: "40–60% אידיאלי; מסבל אוויר יבש מאוד — מינימום 30%; האריואיד המסתגל ביותר לתנאי פנים.",
+        temp: "15–30°C (59–86°F); מינימום 8°C (46°F); עמיד מאוד לקור.",
+        mix: "50% תערובת קקטוס/עסיסיים + 30% פרליט + 20% חול גס — חייב לנקז מאוד מהר; תערובת קרובה לקקטוס אידיאלית."
+      },
+      problems: [
+        { symptom: "גבעולים צהובים", cause: "השקיה יתר (הנפוץ ביותר) או שמש ישירה רבה", fix: "הפחת השקיה דרסטית, בדוק ריזומות, שתול מחדש אם רקוב." },
+        { symptom: "ריזומות רכות", cause: "השקיה יתר מתמשכת", fix: "הסר כל רקמה רקובה, אבק בקנמון, ייבש לחלוטין, שתול מחדש בתערובת מאוד מאוורת, אל תשקה 2–3 שבועות." },
+        { symptom: "גדילה איטית מאוד", cause: "התנהגות ZZ רגילה, בעיקר באור נמוך וטמפרטורות נמוכות", fix: "הזז למיקום בהיר יותר, דשן חודשי באביב/קיץ, המתן." },
+        { symptom: "כתמים שחורים בעלים", cause: "מחלת כתם בקטריאלי או נזק מקור", fix: "הסר עלעלים פגועים, הימנע הרטבת עלים, שפר אוורור." },
+        { symptom: "ללא גדילה חדשה חודשים", cause: "אור נמוך, אדמה יבשה מאוד, או חורף", fix: "הזז למקום בהיר יותר, ודא השקיה אחרונה, המתן — ZZ גדל לאט מאוד." }
+      ],
+      propagation: [
+        { method: "גזירת עלה (האיטי ביותר אך מתגמל)", season: "אביב – קיץ", steps: "הסר עלעל בריא עם עוקצו; ייבש 30 דקות; שתול 2 ס\"מ עמוק בפרליט/חול לח מעט; שמור 25°C+ לחות בינונית; ריזומה קטנה תוך 6–12 חודשים; גבעול חדש צומח — תהליך איטי מאוד." },
+        { method: "חלוקה", season: "אביב, בעת עיצוב", steps: "הפרד מקבצי ריזומות בסכין עקרה; כל חלק צריך 1–2 גבעולים; ייבש חתכים כמה שעות; עדיף באביב." }
+      ]
+    }
+  },
+  {
+    id: "homalomena",
+    unsplash: "homalomena,tropical",
+    tags: { en: ["Shade-Loving", "Consistent Moisture", "Division"], he: ["אוהב צל", "לחות עקבית", "חלוקה"] },
+    en: {
+      name: "Homalomena",
+      hebrew: "הומלומנה",
+      tagline: "The underrated shade champion — genuinely thrives where others struggle, with beautiful heart-shaped glossy leaves.",
+      care: {
+        light: "Low to medium indirect light; very shade-tolerant; genuinely thrives in low light; green species tolerate near-dark corners; variegated forms need medium-bright indirect; avoid direct sun.",
+        water: "Water when top 25–30% of soil is dry; more moisture-loving than ZZ but less than Alocasia; every 7–10 days typically; consistent moisture is key — don't let dry out completely. Overwatering: yellowing, root rot. Underwatering: drooping, curling leaves.",
+        humidity: "50–70% ideal; minimum 45%; does well in average indoor conditions; higher humidity prevents brown tips.",
+        temp: "18–28°C (65–82°F); minimum 15°C (59°F); sensitive to cold; keep away from drafts.",
+        mix: "50% potting soil + 30% perlite + 20% coco coir — slightly more moisture-retaining; coco coir helps retain some moisture while still draining well."
+      },
+      problems: [
+        { symptom: "Brown leaf tips", cause: "Low humidity, inconsistent watering, or fluoride sensitivity", fix: "Use filtered water, maintain 50%+ humidity, water more consistently." },
+        { symptom: "Yellowing leaves", cause: "Overwatering or natural aging", fix: "Check moisture levels, adjust watering frequency." },
+        { symptom: "Root rot", cause: "Overwatering", fix: "Emergency repot, trim rotten roots, reduce watering." },
+        { symptom: "Leggy growth", cause: "Low light", fix: "Move to brighter indirect location." },
+        { symptom: "Spider mites", cause: "Low humidity", fix: "Neem oil spray, increase humidity, regular leaf wiping." }
+      ],
+      propagation: [
+        { method: "Division (primary method)", season: "Spring", steps: "Remove from pot, separate rhizome sections each with 2–3 stems/leaves; let cut surfaces dry briefly; pot individually; keep warm and humid 2–4 weeks while establishing." },
+        { method: "Stem cutting", season: "Spring – Summer", steps: "Take stem section with node and leaf; plant in moist sphagnum; roots in 4–8 weeks." }
+      ]
+    },
+    he: {
+      name: "הומלומנה",
+      hebrew: "Homalomena",
+      tagline: "אלוף הצל הלא מוערך — משגשג באמת היכן שאחרים נאבקים, עם עלים מבריקים יפהפיים בצורת לב.",
+      care: {
+        light: "אור עקיף נמוך עד בינוני; עמיד צל מאוד; אחד מהאריואידים שמשגשג באמת באור נמוך; מינים ירוקים מסבלים פינות קרוב לחושך; זנים ורידים צריכים בינוני-בהיר; הימנע משמש.",
+        water: "כאשר 25–30% מהאדמה יבשה; מעדיף לחות עקבית; כל 7–10 ימים; אל תיתן להתייבש לחלוטין. השקיה יתר: צהבה, ריקבון שורשים. חסר: שפיפה, עלים מסולסלים.",
+        humidity: "50–70% אידיאלי; מינימום 45%; מסתדר טוב בתנאי פנים ממוצעים; לחות גבוהה מונעת קצוות חומות.",
+        temp: "18–28°C (65–82°F); מינימום 15°C (59°F); רגיש לקור; שמור רחוק מטיוטות.",
+        mix: "50% אדמת גידול + 30% פרליט + 20% קוקו קויר — שומר לחות מעט יותר; קוקו קויר עוזר לשמור לחות תוך כדי ניקוז."
+      },
+      problems: [
+        { symptom: "קצוות עלים חומות", cause: "לחות נמוכה, השקיה לא עקבית, או רגישות לפלואוריד", fix: "מים מסוננים, שמור 50%+ לחות, השקה עקבית יותר." },
+        { symptom: "עלים צהובים", cause: "השקיה יתר או הזדקנות טבעית", fix: "בדוק רמות לחות, כוון תדירות השקיה." },
+        { symptom: "ריקבון שורשים", cause: "השקיה יתר", fix: "עיצוב חירום, גזור שורשים רקובים, הפחת השקיה." },
+        { symptom: "גדילה ארוכה ודלילה", cause: "אור נמוך", fix: "הזז למיקום עקיף בהיר יותר." },
+        { symptom: "קרדית עכביש", cause: "לחות נמוכה", fix: "רסס שמן נים, הגבר לחות, ניגוב עלים קבוע." }
+      ],
+      propagation: [
+        { method: "חלוקה (שיטה עיקרית)", season: "אביב", steps: "הוצא מעציץ, הפרד חלקי ריזומה עם 2–3 גבעולים/עלים; ייבש חתכים; שתול בנפרד; שמור חמים ולח 2–4 שבועות בזמן היסטלות." },
+        { method: "גזירת גבעול", season: "אביב – קיץ", steps: "קח חלק גבעול עם קשר ועלה; שתול בספגנום לח; שורשים תוך 4–8 שבועות." }
+      ]
+    }
+  },
+  {
+    id: "scindapsus",
+    unsplash: "scindapsus,plant",
+    tags: { en: ["Silver Satin", "Collector's Plant", "Easy Care"], he: ["סאטן כסוף", "צמח למאספים", "טיפול קל"] },
+    en: {
+      name: "Scindapsus",
+      hebrew: "סינדפסוס",
+      tagline: "The silver satin charmer — distinctive metallic variegation, collector-favorite species, and surprisingly easy care.",
+      care: {
+        light: "Medium to bright indirect; Scindapsus pictus (Satin Pothos) tolerates low light but loses silver sheen; S. treubii needs brighter conditions; variegated forms need good light to maintain patterns; avoid direct sun.",
+        water: "Water when top 50–60% of soil is dry; every 7–14 days; more drought-tolerant than it looks. Overwatering: yellowing, root rot. Underwatering: curling, loss of silver sheen vibrancy.",
+        humidity: "50–70% ideal; minimum 40%; average indoor humidity usually sufficient.",
+        temp: "16–28°C (61–82°F); minimum 12°C (54°F); adaptable.",
+        mix: "60% potting soil + 30% perlite + 10% orchid bark — similar to Epipremnum, adaptable but needs good drainage."
+      },
+      problems: [
+        { symptom: "Loss of silver variegation", cause: "Insufficient light", fix: "Move to brighter indirect location." },
+        { symptom: "Yellow leaves", cause: "Overwatering (most common) or root bound", fix: "Check moisture, adjust watering, consider repotting." },
+        { symptom: "Slow growth", cause: "Low light or cold temperatures", fix: "More light, warmer location, fertilize monthly in growing season." },
+        { symptom: "Root rot", cause: "Overwatering", fix: "Repot, remove rotten roots." },
+        { symptom: "Thrips", cause: "Silver streak damage distinct from natural silver patterning; tiny insects", fix: "Neem oil, spinosad treatment." }
+      ],
+      propagation: [
+        { method: "Stem cutting", season: "Spring – Summer", steps: "Cut below node with 1–2 leaves; root in water or sphagnum moss; roots form in 2–5 weeks; transfer to soil at 3–5cm root length." }
+      ]
+    },
+    he: {
+      name: "סינדפסוס",
+      hebrew: "Scindapsus",
+      tagline: "קוסם הסאטן הכסוף — ורידים מתכתיים ייחודיים, מין אהוב על מאספים, וטיפול מפתיע בקלותו.",
+      care: {
+        light: "בינוני עד אור עקיף בהיר; S. pictus (Satin Pothos) מסבל אור נמוך אך מאבד ברק כסוף; S. treubii צריך תנאים בהירים יותר; זנים ורידים צריכים אור טוב; הימנע משמש.",
+        water: "כאשר 50–60% מהאדמה יבשה; 7–14 ימים; עמיד לבצורת יותר ממה שנראה. השקיה יתר: צהבה, ריקבון. חסר: סלסול, אובדן ברק כסוף.",
+        humidity: "50–70% אידיאלי; מינימום 40%; לחות פנים ממוצעת בדרך כלל מספיקה.",
+        temp: "16–28°C (61–82°F); מינימום 12°C (54°F); מסתגל.",
+        mix: "60% אדמת גידול + 30% פרליט + 10% קליפות תזמורת — דומה לאפיפרמנום, מסתגל אך צריך ניקוז טוב."
+      },
+      problems: [
+        { symptom: "אובדן ורידים כסופים", cause: "אור לא מספיק", fix: "הזז למיקום עקיף בהיר יותר." },
+        { symptom: "עלים צהובים", cause: "השקיה יתר (הנפוץ ביותר) או שורשים צפופים", fix: "בדוק לחות, כוון השקיה, שקול עיצוב." },
+        { symptom: "גדילה איטית", cause: "אור נמוך או טמפרטורות קרות", fix: "יותר אור, מיקום חמים יותר, דשן חודשי בעונת גידול." },
+        { symptom: "ריקבון שורשים", cause: "השקיה יתר", fix: "שתול מחדש, הסר שורשים רקובים." },
+        { symptom: "טריפסים", cause: "פגיעת פסים כסופים שונה מהתבנית הטבעית; חרקים זעירים", fix: "שמן נים, טיפול בספינוסד." }
+      ],
+      propagation: [
+        { method: "גזירת גבעול", season: "אביב – קיץ", steps: "גזור מתחת לקשר עם 1–2 עלים; שרשור במים או ספגנום; שורשים תוך 2–5 שבועות; העבר לאדמה ב-3–5 ס\"מ." }
+      ]
+    }
+  },
+  {
+    id: "rhaphidophora",
+    unsplash: "rhaphidophora,plant",
+    tags: { en: ["Mini Monstera", "Climbing", "Fenestrations"], he: ["מיני מונסטרה", "מטפס", "פנסטרציות"] },
+    en: {
+      name: "Rhaphidophora",
+      hebrew: "רפידופורה",
+      tagline: "The Monstera look-alike — R. tetrasperma's rapid climbing growth and split leaves make it a must-have in any collection.",
+      care: {
+        light: "Bright indirect light; similar to Monstera; east or west window ideal; R. tetrasperma is more light-demanding than it looks — medium light results in no splits; avoid direct sun.",
+        water: "Water when top 40–50% of soil is dry; every 7–14 days; similar to Monstera schedule. Overwatering: yellowing, root rot. Underwatering: drooping, crispy edges.",
+        humidity: "60–80% ideal; minimum 50%; appreciates higher humidity for best leaf development.",
+        temp: "18–30°C (65–86°F); minimum 15°C (59°F).",
+        mix: "40% potting soil + 30% perlite + 20% orchid bark + 10% coco coir — similar to Monstera mix; enjoys climbing support."
+      },
+      problems: [
+        { symptom: "No fenestrations", cause: "Insufficient light or no climbing support", fix: "Provide moss pole or coir pole, move to brighter location." },
+        { symptom: "Yellowing leaves", cause: "Overwatering or root rot", fix: "Adjust watering, check roots, repot if necessary." },
+        { symptom: "Stunted growth", cause: "Low light or pot-bound roots", fix: "Better lighting, climbing support, consider repotting." },
+        { symptom: "Spider mites", cause: "Low humidity", fix: "Neem oil, increase humidity, regular misting of moss pole." },
+        { symptom: "Root rot", cause: "Overwatering", fix: "Emergency repot, root trim." }
+      ],
+      propagation: [
+        { method: "Stem cutting with node", season: "Spring – Summer", steps: "Identical to Monstera propagation; cut below node with 1–2 leaves; root in water or sphagnum; 3–6 weeks; transfer at 3–5cm." },
+        { method: "Air layering", season: "Year-round", steps: "Select a stem node; wrap with wet sphagnum, secure with plastic; roots form in 4–10 weeks; sever and pot independently." }
+      ]
+    },
+    he: {
+      name: "רפידופורה",
+      hebrew: "Rhaphidophora",
+      tagline: "נראית כמו מונסטרה — גדילה מטפסת מהירה של R. tetrasperma ועלים סדוקים הופכים אותה לחובה בכל אוסף.",
+      care: {
+        light: "אור עקיף בהיר; דומה למונסטרה; חלון מזרחי/מערבי אידיאלי; R. tetrasperma צריכה יותר אור ממה שנראה — אור בינוני גורם לאין סדקים; הימנע משמש.",
+        water: "כאשר 40–50% מהאדמה יבשה; 7–14 ימים; לוח זמנים דומה למונסטרה. השקיה יתר: צהבה, ריקבון. חסר: שפיפה, קצוות יבשות.",
+        humidity: "60–80% אידיאלי; מינימום 50%; מעריכה לחות גבוהה לפיתוח עלים אופטימלי.",
+        temp: "18–30°C (65–86°F); מינימום 15°C (59°F).",
+        mix: "40% אדמת גידול + 30% פרליט + 20% קליפות תזמורת + 10% קוקו קויר — דומה לתערובת מונסטרה; נהנית מתמיכת טיפוס."
+      },
+      problems: [
+        { symptom: "ללא פנסטרציות", cause: "אור לא מספיק או ללא תמיכת טיפוס", fix: "עמוד מוס או קויר, הזז למיקום בהיר יותר." },
+        { symptom: "עלים צהובים", cause: "השקיה יתר או ריקבון שורשים", fix: "כוון השקיה, בדוק שורשים, שתול מחדש במידת הצורך." },
+        { symptom: "גדילה מעוכבת", cause: "אור נמוך או שורשים צפופים", fix: "תאורה טובה יותר, תמיכת טיפוס, שקול עיצוב." },
+        { symptom: "קרדית עכביש", cause: "לחות נמוכה", fix: "שמן נים, הגבר לחות, ריסוס קבוע של עמוד המוס." },
+        { symptom: "ריקבון שורשים", cause: "השקיה יתר", fix: "עיצוב חירום, גיזום שורשים." }
+      ],
+      propagation: [
+        { method: "גזירת גבעול עם קשר", season: "אביב – קיץ", steps: "זהה להרבייה של מונסטרה; גזור מתחת לקשר עם 1–2 עלים; שרשור במים/ספגנום; 3–6 שבועות; העבר ב-3–5 ס\"מ." },
+        { method: "שרשור אוויר", season: "כל השנה", steps: "בחר קשר גבעול; עטוף בספגנום רטוב, קבע בניילון; שורשים תוך 4–10 שבועות; גזור ושתול בנפרד." }
+      ]
+    }
+  }
+];
+
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+let currentLang = 'en';
+
+const ui = {
+  en: {
+    headerSub: "Knowledge Base & Care Guide",
+    heroTitle: "Israeli Aroids Community",
+    heroSub: "Your complete care reference for tropical aroids — 11 genera, expert guidance in English & Hebrew",
+    badge1: "11 Genera", badge2: "Care Guides", badge3: "Pest Solutions", badge4: "Propagation Methods",
+    sidebarHeading: "Genera",
+    tab1: "Care Guide", tab2: "Common Problems", tab3: "Propagation",
+    careLabels: { light: "Light", water: "Watering", humidity: "Humidity", temp: "Temperature", mix: "Potting Mix" },
+    careIcons: { light: "☀️", water: "💧", humidity: "💦", temp: "🌡️", mix: "🪴" },
+    careIntro: "Complete care requirements for optimal growth.",
+    problemsIntro: "Diagnose and treat the most common issues.",
+    propIntro: "Proven propagation techniques with step-by-step guidance.",
+    footerTitle: "Israeli Aroids Community",
+    footerSub: "A passion-driven knowledge base for Israeli tropical plant enthusiasts. Grow green, grow together.",
+    footerCopy: "© 2024 Israeli Aroids Community · All care information is for educational purposes",
+    langBtn: "עברית"
+  },
+  he: {
+    headerSub: "בסיס ידע ומדריך טיפול",
+    heroTitle: "קהילת אריואידים ישראל",
+    heroSub: "המדריך המקיף לטיפול בצמחים טרופיים — 11 סוגים, הדרכה מקצועית בעברית ובאנגלית",
+    badge1: "11 סוגים", badge2: "מדריכי טיפול", badge3: "פתרונות מזיקים", badge4: "שיטות הרבייה",
+    sidebarHeading: "סוגים",
+    tab1: "מדריך טיפול", tab2: "בעיות נפוצות", tab3: "הרבייה",
+    careLabels: { light: "אור", water: "השקיה", humidity: "לחות", temp: "טמפרטורה", mix: "תערובת עפר" },
+    careIcons: { light: "☀️", water: "💧", humidity: "💦", temp: "🌡️", mix: "🪴" },
+    careIntro: "דרישות טיפול מלאות לגדילה אופטימלית.",
+    problemsIntro: "אבחון וטיפול בבעיות הנפוצות ביותר.",
+    propIntro: "טכניקות הרבייה המוכחות עם הדרכה שלב-אחר-שלב.",
+    footerTitle: "קהילת אריואידים ישראל",
+    footerSub: "בסיס ידע מונע תשוקה לחובבי צמחים טרופיים בישראל. גדל ירוק, גדל יחד.",
+    footerCopy: "© 2024 קהילת אריואידים ישראל · כל מידע הטיפול הוא למטרות חינוכיות",
+    langBtn: "EN"
+  }
+};
+
+// ─────────────────────────────────────────────
+// RENDER
+// ─────────────────────────────────────────────
+function renderNav() {
+  const t = ui[currentLang];
+  document.getElementById('sidebar-heading').textContent = t.sidebarHeading;
+
+  const sidebarNav = document.getElementById('sidebar-nav');
+  const mobileNav = document.getElementById('mobile-nav');
+  sidebarNav.innerHTML = '';
+  mobileNav.innerHTML = '';
+
+  generaData.forEach((g, i) => {
+    const d = g[currentLang];
+    const opp = currentLang === 'en' ? g.he : g.en;
+
+    // Sidebar link
+    const a = document.createElement('a');
+    a.href = '#genus-' + g.id;
+    a.className = 'sidebar-link';
+    a.innerHTML = `<span class="genus-num">${String(i+1).padStart(2,'0')}</span><span>${d.name}<span class="genus-he">${opp.name}</span></span>`;
+    a.addEventListener('click', () => {
+      document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+      document.querySelectorAll('.mobile-genus-nav a').forEach(l => l.classList.remove('active'));
+      a.classList.add('active');
+    });
+    sidebarNav.appendChild(a);
+
+    // Mobile nav link
+    const ma = document.createElement('a');
+    ma.href = '#genus-' + g.id;
+    ma.textContent = d.name;
+    ma.addEventListener('click', () => {
+      document.querySelectorAll('.mobile-genus-nav a').forEach(l => l.classList.remove('active'));
+      ma.classList.add('active');
+    });
+    mobileNav.appendChild(ma);
+  });
+}
+
+function renderGenera() {
+  const t = ui[currentLang];
+  const container = document.getElementById('genera-container');
+  container.innerHTML = '';
+
+  generaData.forEach((g, idx) => {
+    const d = g[currentLang];
+    const opp = currentLang === 'en' ? g.he : g.en;
+    const imgUrl = `https://source.unsplash.com/400x300/?${encodeURIComponent(g.unsplash)}`;
+
+    const section = document.createElement('section');
+    section.className = 'genus-section';
+    section.id = 'genus-' + g.id;
+
+    // Care items HTML
+    const careKeys = ['light','water','humidity','temp','mix'];
+    const careHTML = careKeys.map(k => `
+      <div class="care-item">
+        <div class="care-item-header">
+          <span class="care-icon">${t.careIcons[k]}</span>
+          <span class="care-label">${t.careLabels[k]}</span>
+        </div>
+        <p class="care-text">${d.care[k]}</p>
+      </div>
+    `).join('');
+
+    // Problems HTML
+    const problemsHTML = d.problems.map(p => `
+      <div class="problem-card">
+        <div class="problem-symptom">${p.symptom}</div>
+        <div class="problem-cause"><strong>Cause:</strong> ${p.cause}</div>
+        <div class="problem-fix">${p.fix}</div>
+      </div>
+    `).join('');
+
+    // Propagation HTML
+    const propHTML = d.propagation.map(p => `
+      <div class="prop-card">
+        <div class="prop-method-name">${p.method}</div>
+        <div class="prop-season">🗓️ ${p.season}</div>
+        <div class="prop-steps">${p.steps}</div>
+      </div>
+    `).join('');
+
+    // Tags
+    const tagsHTML = (g.tags[currentLang] || []).map(tag => `<span class="genus-tag">${tag}</span>`).join('');
+
+    section.innerHTML = `
+      <div class="genus-card">
+        <div class="genus-card-top">
+          <div class="genus-img-wrap">
+            <img src="${imgUrl}" alt="${d.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1545165375-25569642f4be?auto=format&fit=crop&w=400&q=60'">
+          </div>
+          <div class="genus-header-info">
+            <div class="genus-number">${String(idx+1).padStart(2,'0')} / 11</div>
+            <h2 class="genus-title">${d.name}</h2>
+            <div class="genus-hebrew">${opp.name}</div>
+            <p class="genus-tagline">${d.tagline}</p>
+            <div class="genus-tags">${tagsHTML}</div>
+          </div>
+        </div>
+        <div class="genus-tabs-nav">
+          <button class="tab-btn active" onclick="switchTab(this,'${g.id}','care')">${t.tab1}</button>
+          <button class="tab-btn" onclick="switchTab(this,'${g.id}','problems')">${t.tab2}</button>
+          <button class="tab-btn" onclick="switchTab(this,'${g.id}','prop')">${t.tab3}</button>
+        </div>
+        <div id="${g.id}-care" class="tab-content active">
+          <p class="section-intro">${t.careIntro}</p>
+          <div class="care-grid">${careHTML}</div>
+        </div>
+        <div id="${g.id}-problems" class="tab-content">
+          <p class="section-intro">${t.problemsIntro}</p>
+          <div class="problems-list">${problemsHTML}</div>
+        </div>
+        <div id="${g.id}-prop" class="tab-content">
+          <p class="section-intro">${t.propIntro}</p>
+          <div class="prop-methods">${propHTML}</div>
+        </div>
+      </div>
+    `;
+    container.appendChild(section);
+  });
+}
+
+function renderUI() {
+  const t = ui[currentLang];
+  document.getElementById('header-sub').textContent = t.headerSub;
+  document.getElementById('hero-title').textContent = t.heroTitle;
+  document.getElementById('hero-sub').textContent = t.heroSub;
+  document.getElementById('badge1').textContent = t.badge1;
+  document.getElementById('badge2').textContent = t.badge2;
+  document.getElementById('badge3').textContent = t.badge3;
+  document.getElementById('badge4').textContent = t.badge4;
+  document.getElementById('footer-title').textContent = t.footerTitle;
+  document.getElementById('footer-sub').textContent = t.footerSub;
+  document.getElementById('footer-copy').innerHTML = t.footerCopy;
+  document.getElementById('lang-toggle').textContent = t.langBtn;
+}
+
+// ─────────────────────────────────────────────
+// TAB SWITCHING
+// ─────────────────────────────────────────────
+function switchTab(btn, genusId, tabKey) {
+  const card = btn.closest('.genus-card');
+  card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  card.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const el = document.getElementById(genusId + '-' + tabKey);
+  if (el) el.classList.add('active');
+}
+
+// ─────────────────────────────────────────────
+// LANGUAGE TOGGLE
+// ─────────────────────────────────────────────
+function toggleLang() {
+  currentLang = currentLang === 'en' ? 'he' : 'en';
+  setLang(currentLang);
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  const html = document.documentElement;
+  if (lang === 'he') {
+    html.setAttribute('lang', 'he');
+    html.setAttribute('dir', 'rtl');
+    document.body.classList.add('lang-he');
+  } else {
+    html.setAttribute('lang', 'en');
+    html.setAttribute('dir', 'ltr');
+    document.body.classList.remove('lang-he');
+  }
+  renderUI();
+  renderNav();
+  renderGenera();
+}
+
+// ─────────────────────────────────────────────
+// SCROLL TOP BUTTON
+// ─────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scroll-top');
+  if (window.scrollY > 400) {
+    btn.classList.add('visible');
+  } else {
+    btn.classList.remove('visible');
+  }
+});
+
+// ─────────────────────────────────────────────
+// INTERSECTION OBSERVER for sidebar highlight
+// ─────────────────────────────────────────────
+function initObserver() {
+  const sections = document.querySelectorAll('.genus-section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id.replace('genus-', '');
+        document.querySelectorAll('.sidebar-link').forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === '#genus-' + id);
+        });
+        document.querySelectorAll('.mobile-genus-nav a').forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === '#genus-' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+setLang('en');
+setTimeout(initObserver, 300);
+</script>
+</body>
+</html>
